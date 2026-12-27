@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Букет для Анастасии</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100dvh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:radial-gradient(circle at 50% 35%,#261636 0%,#0b0712 100%);overflow:hidden;font-family:Georgia,serif;color:#fff}
+.sparkles{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 18% 22%,rgba(255,182,193,.7),transparent),radial-gradient(2.5px 2.5px at 82% 18%,rgba(255,223,186,.6),transparent),radial-gradient(3px 3px at 28% 58%,rgba(255,105,135,.45),transparent),radial-gradient(2px 2px at 76% 52%,rgba(255,255,255,.6),transparent),radial-gradient(2.5px 2.5px at 50% 12%,rgba(255,150,170,.7),transparent);animation:twinkle 3.5s ease-in-out infinite alternate}
+.message-box{position:relative;width:92%;max-width:420px;height:105px;margin-top:6vh;display:flex;justify-content:center;align-items:center;text-align:center;z-index:20}
+.phrase{position:absolute;width:100%;font-size:clamp(20px,5.5vw,26px);font-style:italic;line-height:1.35;color:#ffe3ec;text-shadow:0 0 16px rgba(255,77,109,.85),0 2px 5px rgba(0,0,0,.7);opacity:0;animation:textCycle 20s ease-in-out infinite}
+.phrase span{display:block;font-size:11px;font-style:normal;text-transform:uppercase;letter-spacing:2px;color:#ff8fa3;margin-top:6px;opacity:.85}
+.phrase:nth-child(1){animation-delay:0s}
+.phrase:nth-child(2){animation-delay:4s}
+.phrase:nth-child(3){animation-delay:8s}
+.phrase:nth-child(4){animation-delay:12s}
+.phrase:nth-child(5){animation-delay:16s}
+.scene{position:relative;width:100%;height:68vh;display:flex;justify-content:center;align-items:flex-end}
+.bouquet{position:relative;width:340px;height:440px;transform-origin:bottom center;animation:bouquetWind 7s cubic-bezier(.45,.05,.55,.95) infinite}
+.wrap-back{position:absolute;bottom:10px;left:50%;width:270px;height:310px;margin-left:-135px;background:linear-gradient(180deg,rgba(255,228,236,.14),rgba(164,19,60,.18));border:1px solid rgba(255,182,193,.22);clip-path:polygon(0 12%,50% 0,100% 12%,62% 100%,38% 100%);z-index:1}
+.flower-unit{position:absolute;bottom:20px;left:50%;width:100px;margin-left:-50px;display:flex;justify-content:center;transform-origin:50% 82%}
+.stem{position:absolute;bottom:0;width:7px;height:100%;background:linear-gradient(to right,#1b4332,#2d6a4f,#1b4332);border-radius:8px;z-index:2}
+.leaf{position:absolute;width:58px;height:28px;background:linear-gradient(135deg,#1b4332,#40916c);border-radius:70% 0 70% 0;box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:3}
+.leaf-l{bottom:145px;left:-8px;transform:rotate(-18deg)}
+.leaf-r{bottom:135px;right:-8px;border-radius:0 70% 0 70%;transform:rotate(18deg)}
+.rose{position:absolute;top:-15px;width:104px;height:98px;z-index:4;animation:roseSway 5.5s ease-in-out infinite}
+.rp{position:absolute;bottom:12px;left:50%;transform-origin:bottom center;box-shadow:0 -3px 10px rgba(0,0,0,.4),inset 0 3px 8px rgba(255,194,209,.35)}
+.p1,.p2{width:58px;height:64px;margin-left:-29px;background:linear-gradient(to top,#590d22,#a4133c 60%,#ff4d6d);border-radius:50% 50% 45% 45%/65% 65% 35% 35%;z-index:2}
+.p1{transform:rotate(-30deg) translateX(-10px)}
+.p2{transform:rotate(30deg) translateX(10px)}
+.p3,.p4{width:50px;height:68px;margin-left:-25px;background:linear-gradient(to top,#800f2f,#c9184a 65%,#ff758f);border-radius:50% 50% 40% 40%/70% 70% 30% 30%;z-index:3}
+.p3{transform:rotate(-15deg) translateX(-4px)}
+.p4{transform:rotate(15deg) translateX(4px)}
+.p5{width:44px;height:72px;margin-left:-22px;background:linear-gradient(to top,#800f2f,#d90429 60%,#ff8fa3);border-radius:50% 50% 45% 45%/75% 75% 25% 25%;z-index:4}
+.p6{width:34px;height:58px;margin-left:-18px;bottom:16px;background:linear-gradient(135deg,#ff758f,#a4133c);border-radius:60% 40% 50% 50%/70% 70% 30% 30%;transform:rotate(-8deg);z-index:5}
+.p7{width:28px;height:52px;margin-left:-12px;bottom:18px;background:linear-gradient(225deg,#ffb3c1,#800f2f);border-radius:40% 60% 50% 50%/70% 70% 30% 30%;transform:rotate(10deg);z-index:6}
+.wrap-front{position:absolute;bottom:10px;left:50%;width:240px;height:190px;margin-left:-120px;background:linear-gradient(180deg,rgba(255,182,193,.12),rgba(128,15,47,.35));border-top:1px solid rgba(255,228,236,.3);clip-path:polygon(0 15%,50% 0,100% 15%,64% 100%,36% 100%);z-index:12;pointer-events:none}
+.ribbon{position:absolute;bottom:88px;left:50%;width:78px;height:18px;margin-left:-39px;background:linear-gradient(90deg,#a4133c,#ff4d6d,#a4133c);border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.5);z-index:15}
+.bow-l,.bow-r{position:absolute;top:-6px;width:34px;height:26px;background:linear-gradient(135deg,#ff758f,#c9184a);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.bow-l{left:6px;border-radius:50% 20% 20% 50%;transform:rotate(-18deg)}
+.bow-r{right:6px;border-radius:20% 50% 50% 20%;transform:rotate(18deg)}
+.bow-k{position:absolute;top:-1px;left:50%;width:16px;height:20px;margin-left:-8px;background:#ff4d6d;border-radius:6px}
+.tail-1,.tail-2{position:absolute;top:14px;width:12px;height:58px;background:linear-gradient(to bottom,#c9184a,#800f2f);border-radius:0 0 6px 6px;z-index:14}
+.tail-1{left:24px;transform:rotate(14deg);animation:tailSway 6.5s ease-in-out infinite}
+.tail-2{right:24px;transform:rotate(-14deg);animation:tailSway 6.5s ease-in-out infinite reverse}
+@keyframes textCycle{0%{opacity:0;transform:translateY(10px) scale(.97)}4%,16%{opacity:1;transform:translateY(0) scale(1)}20%,100%{opacity:0;transform:translateY(-10px) scale(.97)}}
+@keyframes bouquetWind{0%,100%{transform:rotate(-2.5deg) skewX(-.8deg)}25%{transform:rotate(5deg) skewX(1.8deg)}50%{transform:rotate(2deg) skewX(.6deg)}75%{transform:rotate(7deg) skewX(2.2deg)}}
+@keyframes roseSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes tailSway{0%,100%{transform:rotate(12deg)}50%{transform:rotate(20deg)}}
+@keyframes twinkle{0%{opacity:.45}100%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="sparkles"></div>
+<div class="message-box">
+  <div class="phrase">Я люблю тебя, моя Анастасия<span>Русский</span></div>
+  <div class="phrase">I love you, my Anastasia<span>English</span></div>
+  <div class="phrase">Ich liebe dich, meine Anastasia<span>Deutsch</span></div>
+  <div class="phrase">Ti amo, mia Anastasia<span>Italiano</span></div>
+  <div class="phrase">Je t'aime, mon Anastasia<span>Français</span></div>
+</div>
+<div class="scene">
+  <div class="bouquet" id="bouquet">
+    <div class="wrap-back"></div>
+    <div class="wrap-front"></div>
+    <div class="ribbon">
+      <div class="bow-l"></div>
+      <div class="bow-r"></div>
+      <div class="bow-k"></div>
+      <div class="tail-1"></div>
+      <div class="tail-2"></div>
+    </div>
+  </div>
+</div>
+<script>
+const b=document.getElementById('bouquet');
+[[365,-16,5,1,-1.1],[380,0,6,1,-2.4],[365,16,5,1,-0.7],[325,-27,7,.95,-3.2],[335,-9,8,1.04,-1.8],[335,9,8,1.04,-4.1],[325,27,7,.95,-2.9]].forEach(([h,r,z,s,d])=>{
+  const u=document.createElement('div');
+  u.className='flower-unit';
+  u.style.cssText=`height:${h}px;transform:rotate(${r}deg);z-index:${z}`;
+  u.innerHTML=`<div class="stem"></div><div class="leaf leaf-l"></div><div class="leaf leaf-r"></div><div class="rose" style="transform:scale(${s});animation-delay:${d}s"><div class="rp p1"></div><div class="rp p2"></div><div class="rp p3"></div><div class="rp p4"></div><div class="rp p5"></div><div class="rp p6"></div><div class="rp p7"></div></div>`;
+  b.appendChild(u);
+});
+</script>
+</body>
+</html>
